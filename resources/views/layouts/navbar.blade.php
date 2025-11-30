@@ -1,78 +1,34 @@
-<nav class="navbar navbar-expand navbar-light bg-cream topbar mb-4 static-top shadow">
-
-
-<!-- Sidebar Toggle (Topbar) -->
-<button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
-    <i class="fa fa-bars"></i>
-</button>
-
-<!-- Topbar Search -->
-
-
-<!-- Topbar Navbar -->
-<ul class="navbar-nav ml-auto">
-
-    <!-- Nav Item - Search Dropdown (Visible Only XS) -->
-    <li class="nav-item dropdown no-arrow d-sm-none">
-        <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-search fa-fw"></i>
-        </a>
-        <!-- Dropdown - Messages -->
-        <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in"
-            aria-labelledby="searchDropdown">
-            <form class="form-inline mr-auto w-100 navbar-search">
-                <div class="input-group">
-                    <input type="text" class="form-control bg-light border-0 small"
-                        placeholder="Search for..." aria-label="Search"
-                        aria-describedby="basic-addon2">
-                    <div class="input-group-append">
-                        <button class="btn btn-primary" type="button">
-                            <i class="fas fa-search fa-sm"></i>
-                        </button>
-                    </div>
-                </div>
-            </form>
+<nav class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        {{-- Left: Brand / Title --}}
+        <div class="flex items-center gap-2">
+            <div class="h-8 w-8 rounded-xl bg-gradient-to-tr from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center text-xs font-bold text-white shadow-lg shadow-sky-500/40">
+                PA
+            </div>
+            <div class="leading-tight">
+                <p class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-500">Pencatatan</p>
+                <p class="text-sm font-medium text-slate-100">
+                    @yield('page_title', 'Dashboard SKPD')
+                </p>
+            </div>
         </div>
-    </li>
 
-    <!-- Nav Item - Alerts -->
-
-
-    <!-- Nav Item - Messages -->
-
-
-
-
-    <!-- Nav Item - User Information -->
-    <li class="nav-item dropdown no-arrow">
-        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <span class="mr-2 d-none d-lg-inline text-gray-600 small">
-                @if (Auth::check())
-                    {{ Auth::user()->name }}
-                @else
-                    -
-                @endif
-            </span>
-            <img class="img-profile rounded-circle"
-                src="img/profile.png">
-        </a>
-        <!-- Dropdown - User Information -->
-        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-            aria-labelledby="userDropdown">
-            <a class="dropdown-item" href="#">
-                <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                Profile
-            </a>
-            <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
-                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                Logout
-            </a>
+        {{-- Right: User info --}}
+        <div class="flex items-center gap-3 text-xs">
+            <div class="hidden sm:flex flex-col items-end leading-tight">
+                <span class="text-[11px] text-slate-400">Logged in as</span>
+                <span class="text-xs font-medium text-slate-100">
+                    @if (Auth::check())
+                        {{ Auth::user()->name }}
+                    @else
+                        Guest
+                    @endif
+                </span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5">
+                <a href="#" class="text-[11px] text-slate-300 hover:text-slate-100 transition">Profile</a>
+                <a href="{{ url('/sesi/logout') }}" class="text-[11px] text-rose-300 hover:text-rose-200 transition">Logout</a>
+            </div>
         </div>
-    </li>
-
-</ul>
-
+    </div>
 </nav>
